@@ -102,12 +102,12 @@ p{margin:0}
 .top{transition:background .35s,color .35s,border-color .35s}
 
 /* Portada estilo editorial: foto a la derecha, titular grande a la izquierda que mezcla letra fina y gruesa */
-.portada{position:relative;height:clamp(580px,86vh,860px);overflow:hidden;background:linear-gradient(180deg,#9b9b9b,#8f8f8f 55%,#6e6e6e);color:var(--blanco)}
+.portada{position:relative;min-height:clamp(580px,86vh,860px);display:flex;overflow:hidden;background:linear-gradient(180deg,#9b9b9b,#8f8f8f 55%,#6e6e6e);color:var(--blanco)}
 .portada > img{position:absolute;top:66px;left:0;width:52%;height:calc(100% - 66px);object-fit:cover;object-position:center 0%;animation:zoom 2.4s var(--ease) both;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 100%);mask-image:linear-gradient(90deg,#000 62%,transparent 100%)}
 @keyframes zoom{from{transform:scale(1.06)}to{transform:none}}
 .portada::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(28,23,24,.12) 30%,rgba(28,23,24,.42) 70%),radial-gradient(90% 80% at 100% 100%,rgba(90,23,30,.45),transparent 65%)}
 .portada::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,23,24,.45),transparent 35%);pointer-events:none}
-.portada .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(36px,5vw,64px)}
+.portada .wrap{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:center;padding-top:calc(66px + clamp(28px,4vw,56px));padding-bottom:clamp(36px,5vw,64px)}
 .propuesta{max-width:min(600px,46%);margin-left:auto;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
 .propuesta .eyebrow{color:var(--crema);letter-spacing:.26em}
 .propuesta h1{margin:0;font-weight:800;line-height:.98;letter-spacing:-.035em;color:var(--blanco);font-size:clamp(44px,6vw,92px);text-wrap:balance}
@@ -194,7 +194,7 @@ p{margin:0}
 
 /* Lo que me hace distinta */
 .distinta{position:relative;isolation:isolate;color:var(--crema);background:var(--carbon)}
-.distinta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(28,23,24,.58),rgba(28,23,24,.74)),url("img/sofia-mira.jpg") center 22%/cover}
+.distinta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(28,23,24,.58),rgba(28,23,24,.74)),url("sofia-mira.jpg") center 22%/cover}
 .dist-in{padding-block:clamp(56px,8vw,104px)}
 .distinta .eyebrow{color:var(--niebla)}
 .distinta .sec-titulo{color:var(--blanco);max-width:14em}
@@ -548,7 +548,7 @@ p{margin:0}
 </style>
 <meta property="og:title" content="By Sofía Content · Social Media Manager">
 <meta property="og:description" content="Sofía Demarco, Social Media Manager en Santiago, Chile. Estrategia, producción audiovisual, edición, diseño y gestión de redes para marcas.">
-<meta property="og:image" content="https://bysofiacontent.com/img/og.jpg">
+<meta property="og:image" content="https://bysofiacontent.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://bysofiacontent.com/">
@@ -585,7 +585,7 @@ p{margin:0}
 <main id="inicio">
   <!-- Portada -->
   <section class="portada" aria-labelledby="h-hero">
-    <img src="img/sofia-laptop.jpg" alt="Sofía Demarco con su computador" fetchpriority="high">
+    <img src="sofia-laptop.jpg" alt="Sofía Demarco con su computador" fetchpriority="high">
     <div class="wrap">
       <div class="propuesta">
         <p class="eyebrow">Social Media Manager · Santiago, Chile</p>
@@ -618,7 +618,7 @@ p{margin:0}
     <div class="wrap">
       <p class="vertical" aria-hidden="true">Sobre mí</p>
       <figure class="retrato" style="margin:0">
-        <img src="img/sofia-sonrisa.jpg" alt="Sofía Demarco, licenciada en Marketing y Social Media Manager" loading="lazy">
+        <img src="sofia-sonrisa.jpg" alt="Sofía Demarco, licenciada en Marketing y Social Media Manager" loading="lazy">
         <span class="cinta c1">No soy una agencia</span>
       </figure>
       <div>
@@ -784,7 +784,7 @@ p{margin:0}
       <h2 id="h-contacto">Tus redes, <em>en orden.</em></h2>
       <div class="c-grid">
         <div class="c-intro">
-          <div class="firma-c"><img src="img/sofia-cerca.jpg" alt="Sofía Demarco" loading="lazy"><div><b>Sofía Demarco</b><span>Social Media Manager · te respondo yo</span></div></div>
+          <div class="firma-c"><img src="sofia-cerca.jpg" alt="Sofía Demarco" loading="lazy"><div><b>Sofía Demarco</b><span>Social Media Manager · te respondo yo</span></div></div>
           <p>Cuéntame sobre tu marca, qué necesitas hoy y hacia dónde quieres ir. Te envío un plan de acción o una propuesta, y avanzamos.</p>
           <a class="pill" data-wsp="un proyecto de contenido" target="_blank" rel="noopener"><span class="ic-wsp"></span>Escríbeme por WhatsApp</a>
         </div>
@@ -1013,7 +1013,7 @@ function pieza(t, oculto){
   b.className = "pieza"; b.dataset.id = t.id;
   if (oculto) { b.setAttribute("aria-hidden","true"); b.tabIndex = -1; }
   else b.setAttribute("aria-label", `Ver ${t.tipo} para ${t.marca}`);
-  b.innerHTML = `<video src="p/${t.id}.mp4" poster="img/${t.id}.jpg" muted loop playsinline preload="none"></video>
+  b.innerHTML = `<video src="${t.id}.mp4" poster="${t.id}.jpg" muted loop playsinline preload="none"></video>
     <span class="ver"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M2 1l11 6-11 6z"/></svg></span>
     <span class="info"><b>${t.marca}</b><small>${t.tipo}</small></span>`;
   return b;
@@ -1064,8 +1064,8 @@ function abrir(id, desde){
   $("#m-cat").textContent = t.cat;
   $("#m-marca").textContent = t.marca;
   $("#m-tipo").textContent = t.tipo;
-  mv.poster = `img/${t.id}.jpg`;
-  mv.src = `v/${t.id}.mp4`;
+  mv.poster = `${t.id}.jpg`;
+  mv.src = `${t.id}-video.mp4`;
   if (modal.hidden) { origen = desde || document.activeElement; modal.hidden = false; document.body.style.overflow = "hidden"; $("#m-cerrar").focus(); }
   mv.play().catch(()=>{});
 }
